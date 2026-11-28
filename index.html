@@ -57,6 +57,13 @@
   table.res th{text-align:left;font:.72rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding:6px 4px;border-bottom:1px solid var(--line)}
   table.res td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
   table.res td.n{font:700 1.2rem var(--mono);color:var(--accent);text-align:right;white-space:nowrap}
+  .fq{font-weight:600;margin-bottom:6px}
+  ul.fo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+  ul.fo li{display:flex;justify-content:space-between;gap:10px;padding:5px 8px;border-radius:6px;background:var(--panel2);font-size:.85rem;color:var(--muted)}
+  ul.fo li .on{font:700 .95rem var(--mono)}
+  ul.fo li.mine{color:var(--text);box-shadow:0 0 0 1px var(--accent) inset}
+  ul.fo li.mine .on{color:var(--accent)}
+  .tag{font:.68rem var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-left:4px}
   .ok{color:var(--ok)} .bad{color:var(--bad)}
   .code{font:800 2rem var(--mono);letter-spacing:.25em;text-align:center;margin:6px 0 14px;color:var(--accent)}
 
@@ -159,12 +166,14 @@ function viewFinal(){
   const lockSt = lockStations();
   const rows = HUNT.stations.map((st, i) => {
     const a = S.answers[i], o = st.options[a.opt];
-    const right = a.opt === st.correct;
+    const opts = st.options.map((x, k) => {
+      const mine = k === a.opt, right = k === st.correct;
+      const mark = HUNT.revealCorrect && right ? ` <span class="ok">✓ correct</span>` : "";
+      return `<li class="${mine ? "mine" : ""}"><span>${esc(x.text)}${mine ? ` <span class="tag">your answer</span>` : ""}${mark}</span><span class="on">${esc(x.number)}</span></li>`;
+    }).join("");
     return `<tr>
       <td class="mono small">${i + 1}</td>
-      <td><div>${esc(st.question)}</div>
-        <div style="margin-top:4px"><b>${esc(o.text)}</b>
-        ${HUNT.revealCorrect ? (right ? ` <span class="ok">✓</span>` : ` <span class="bad">✗</span><div class="small">Correct: ${esc(st.options[st.correct].text)} (${esc(st.options[st.correct].number)})</div>`) : ""}</div></td>
+      <td><div class="fq">${esc(st.question)}</div><ul class="fo">${opts}</ul></td>
       <td class="n">${esc(o.number)}${lockSt.includes(i + 1) ? "" : `<div class="small" style="font-weight:400">not in code</div>`}</td></tr>`;
   }).join("");
   const code = lockSt.map(n => HUNT.stations[n - 1].options[S.answers[n - 1].opt].number).join("");
@@ -177,7 +186,7 @@ function viewFinal(){
       <p class="small" style="text-align:center;margin-bottom:0">${esc((HUNT.lock && HUNT.lock.label) || "Your code")}</p>
       <div class="code">${esc(code)}</div>
       ${HUNT.revealCorrect ? `<p style="text-align:center">${score} of ${N} correct</p>` : ""}
-      <table class="res"><tr><th>#</th><th>Question and your answer</th><th style="text-align:right">No.</th></tr>${rows}</table>
+      <table class="res"><tr><th>#</th><th>Question, all answers and their numbers</th><th style="text-align:right">No.</th></tr>${rows}</table>
       <p class="small">Started ${hm(S.start)} · finished ${hm(S.answers[N-1].t)}</p>
     </div>
     <button class="ghost" id="copy">Copy results</button>
