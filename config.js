@@ -53,6 +53,7 @@ const HUNT = {
   // 8-digit code, or e.g. [2, 4, 6, 8] for a 4-digit lock.
   // With the correct answers below, all eight stations give 7 3 6 1 4 8 5 2.
   lock: {
+    mode: "none",
     label: "Lock code",
     stations: [1, 2, 3, 4, 5, 6, 7, 8]
   },
