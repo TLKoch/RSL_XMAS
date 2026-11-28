@@ -10,11 +10,11 @@ const HUNT = {
 
   // Number of groups that can be chosen on the start screen.
   groups: [
-  { name: "Group 1", colour: "#3b7cff" },
-  { name: "Group 2", colour: "#2fbf71" },
-  { name: "Group 3", colour: "#e5484d" },
-  { name: "Group 4", colour: "#f5b400" },
-  { name: "Group 5", colour: "#b26bff" }
+  { name: "Blue", colour: "#5AB8E0" },
+  { name: "Green", colour: "#68B53C" },
+  { name: "Red (pink)", colour: "#FF9CCD" },
+  { name: "NIR (purple)", colour: "#CFB8D6" },
+  { name: "SWIR (teal)", colour: "#92D3DE" }
 ],
 
   // Shown before the first station.
