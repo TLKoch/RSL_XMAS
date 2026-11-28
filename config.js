@@ -65,10 +65,10 @@ const HUNT = {
       name: "Station 1 · Department of Geography, UZH",
       question: "In our building, there are many 3D models. One of these is a historical recreation of a famous location, based on the work of a famous Swiss ____________. What was his profession?",
       options: [
-        { text: "Geographer", number: 4 },
-        { text: "Geologist", number: 7 },
-        { text: "Historian", number: 2 },
-        { text: "Biologist", number: 9 }
+        { text: "Geographer", number: 1492 },
+        { text: "Geologist", number: 1247 },
+        { text: "Historian", number: 1028 },
+        { text: "Biologist", number: 1120 }
       ],
       // correct: 1,
       nextClue: "Go to where new water formed in the park this year: the most northern pond in Irchelpark."
@@ -77,10 +77,10 @@ const HUNT = {
       name: "Station 2 · New Pond",
       question: "Which amazing animal was translocated from the old to this new pond to save its existence?",
       options: [
-        { text: "Argna ferrari", number: 5 },
-        { text: "Merdigera obscura", number: 8 },
-        { text: "Bithynia leachii", number: 3 },
-        { text: "Cepaea nemoralis", number: 1 }
+        { text: "Argna ferrari", number: 542 },
+        { text: "Merdigera obscura", number: 938 },
+        { text: "Bithynia leachii", number: 893 },
+        { text: "Cepaea nemoralis", number: 691 }
       ],
       // correct: 2,
       nextClue: "Go to the most slippery part of Irchel, where you can find a lifesaving long sledge."
@@ -89,10 +89,10 @@ const HUNT = {
       name: "Station 3 · Slippery Footbridge",
       question: "In the night, a collection of shifting lights leads your way to where many arrive and many go. By adding the number of lights to the two numbers leaving us on December 13th to make space for an old friend, you obtain which element?",
       options: [
-        { text: "Livermorium", number: 6 },
-        { text: "Moscovium", number: 2 },
-        { text: "Mendelevium", number: 8 },
-        { text: "Copernicium", number: 0 }
+        { text: "Livermorium", number: 1580 },
+        { text: "Moscovium", number: 1659 },
+        { text: "Mendelevium", number: 1365 },
+        { text: "Copernicium", number: 1273 }
       ],
       // correct: 0,
       nextClue: "You might want to take public transport or walk, but then climb onto the back of the Red Spider and admire this magnificent monument to 1970s car-friendly city planning. Somewhere at the north end hides a red sign that all of Zurich knows: home of discount wine and “Feierabendbier”. Spotted it? Climb down one of the spider’s legs and pay it a visit."
@@ -101,10 +101,10 @@ const HUNT = {
       name: "Station 4 · Denner",
       question: "Autumn has arrived in the veggie aisle! How much does the seasonal orange vegetable on special offer cost?",
       options: [
-        { text: "CHF 1.95", number: 3 },
-        { text: "CHF 2.95", number: 7 },
-        { text: "CHF 2.45", number: 5 },
-        { text: "CHF 4.95", number: 1 }
+        { text: "CHF 1.95", number:  412 },
+        { text: "CHF 2.95", number: 144 },
+        { text: "CHF 2.45", number: 629 },
+        { text: "CHF 4.95", number: 223 }
       ],
       // correct: 3,
       nextClue: "Leave the traffic behind and head uphill onto Obere Waidstrasse. Stop where you hear the water burbling and babbling."
@@ -113,10 +113,10 @@ const HUNT = {
       name: "Station 5 · Fountain",
       question: "Can you see the troll running off with his red bundle? Add up all the digits of his number. What do you get?",
       options: [
-        { text: "42", number: 9 },
-        { text: "111", number: 4 },
-        { text: "37", number: 6 },
-        { text: "39", number: 2 }
+        { text: "42", number: 1047 },
+        { text: "111", number: 1599 },
+        { text: "37", number: 1365 },
+        { text: "39", number: 1171 }
       ],
       // correct: 1,
       nextClue: "Keep walking and enjoy the view until two benches appear on your right. Take a seat. You’ve earned it."
@@ -125,10 +125,10 @@ const HUNT = {
       name: "Station 6 · Benches",
       question: "Look out over the city lights… What? Someone has marked a point of interest?! Why? We have no clue. But you can for sure figure out its coordinates, right? (Round to 3 decimals, about 111 m accuracy.)",
       options: [
-        { text: "47.990, 8.735", number: 1 },
-        { text: "47.591, 8.321", number: 3 },
-        { text: "47.391, 8.521", number: 0 },
-        { text: "47.111, 8.321", number: 8 }
+        { text: "47.990, 8.735", number: 1022 },
+        { text: "47.591, 8.321", number: 592 },
+        { text: "47.391, 8.521", number: 976 },
+        { text: "47.111, 8.321", number: 718 }
       ],
       // correct: 3,
       nextClue: "Keep walking until you reach the playground. Oh no, it’s fenced off! Sorry, the slide is closed for grown-ups today. But we never said you couldn’t play…"
@@ -137,10 +137,10 @@ const HUNT = {
       name: "Station 7 · Playground",
       question: "You’re the Remote Sensing Labs, so show the world what you do, with dance moves only! Record a short video (max. 30 seconds) explaining remote sensing. No talking allowed. Send the video to the Schnitzeljagd Masters and Masteresses. They also want to have some fun. They will reply with a verdict. Only choose the option that matches their reply, because it decides whether you may continue towards the yummy food and drinks ",
       options: [
-        { text: "Cloud-free scene: processing approved", number: 5 },
-        { text: "Too cloudy: please revisit the site", number: 9 },
-        { text: "Mixed pixel: signal unclear", number: 4 },
-        { text: "Out of swath: try a new orbit", number: 7 }
+        { text: "Cloud-free scene: processing approved", number: 1438 },
+        { text: "Too cloudy: please revisit the site", number: 1567 },
+        { text: "Mixed pixel: signal unclear", number: 1164 },
+        { text: "Out of swath: try a new orbit", number: 1613 }
       ],
       // correct: 0,
       nextClue: "Keep going until you meet someone with antlers."
@@ -149,10 +149,10 @@ const HUNT = {
       name: "Station 8 · Fallow deers",
       question: "Oh damn! You encountered fallow deer (Dama dama). These locals have lived here for a long time. When was the Tierpark founded? The binary pattern might help you out.",
       options: [
-        { text: "1976", number: 6 },
-        { text: "1975", number: 0 },
-        { text: "1977", number: 2 },
-        { text: "1974", number: 5 }
+        { text: "1976", number: 816 },
+        { text: "1975", number: 494 },
+        { text: "1977", number: 453 },
+        { text: "1974", number: 725 }
       ],
       // correct: 2,
       nextClue: "" // last station: the finale text above is shown instead
