@@ -174,17 +174,20 @@ function viewFinal(){
     return `<tr>
       <td class="mono small">${i + 1}</td>
       <td><div class="fq">${esc(st.question)}</div><ul class="fo">${opts}</ul></td>
-      <td class="n">${esc(o.number)}${lockSt.includes(i + 1) ? "" : `<div class="small" style="font-weight:400">not in code</div>`}</td></tr>`;
+      <td class="n">${esc(o.number)}${lockSt.includes(i + 1) ? "" : `<div class="small" style="font-weight:400">not used</div>`}</td></tr>`;
   }).join("");
-  const code = lockSt.map(n => HUNT.stations[n - 1].options[S.answers[n - 1].opt].number).join("");
+  const nums = lockSt.map(n => Number(HUNT.stations[n - 1].options[S.answers[n - 1].opt].number));
+  const mode = (HUNT.lock && HUNT.lock.mode) || "digits";
+  const code = mode === "sum" ? String(nums.reduce((s, x) => s + x, 0)) : mode === "digits" ? nums.join("") : "";
   const score = S.answers.filter((a, i) => a.opt === HUNT.stations[i].correct).length;
   $("#app").innerHTML = header() + `<div class="wrap">
     <div class="card">
       <div class="eyebrow">Mission complete</div>
       <h2>${esc(S.group)}</h2>
       <p>${esc(HUNT.finale)}</p>
-      <p class="small" style="text-align:center;margin-bottom:0">${esc((HUNT.lock && HUNT.lock.label) || "Your code")}</p>
-      <div class="code">${esc(code)}</div>
+      ${code ? `<p class="small" style="text-align:center;margin-bottom:0">${esc((HUNT.lock && HUNT.lock.label) || "Your code")}</p>
+      <div class="code">${esc(code)}</div>` : `<p class="small" style="text-align:center;margin-bottom:0">Your numbers</p>
+      <div class="code" style="font-size:1.4rem;letter-spacing:0;white-space:nowrap">${nums.map(esc).join("&nbsp;&nbsp;")}</div>`}
       ${HUNT.revealCorrect ? `<p style="text-align:center">${score} of ${N} correct</p>` : ""}
       <table class="res"><tr><th>#</th><th>Question, all answers and their numbers</th><th style="text-align:right">No.</th></tr>${rows}</table>
       <p class="small">Started ${hm(S.start)} · finished ${hm(S.answers[N-1].t)}</p>
@@ -193,7 +196,7 @@ function viewFinal(){
     ${footer()}
   </div>`;
   $("#copy").onclick = () => {
-    const txt = `${S.group} · ${(HUNT.lock && HUNT.lock.label) || "Code"}: ${code}\n` + HUNT.stations.map((st, i) => `${i+1}. ${st.options[S.answers[i].opt].text} → ${st.options[S.answers[i].opt].number}`).join("\n");
+    const txt = `${S.group} · ${code ? ((HUNT.lock && HUNT.lock.label) || "Code") + ": " + code : "Numbers: " + nums.join(", ")}\n` + HUNT.stations.map((st, i) => `${i+1}. ${st.options[S.answers[i].opt].text} → ${st.options[S.answers[i].opt].number}`).join("\n");
     const ok = () => toast("Results copied.");
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(ok, () => fallback(txt, ok)); else fallback(txt, ok);
   };
