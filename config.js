@@ -9,7 +9,13 @@ const HUNT = {
   subtitle: "RS group scavenger hunt · Irchel → Die Waid",
 
   // Number of groups that can be chosen on the start screen.
-  groups: ["Group 1", "Group 2", "Group 3", "Group 4", "Group 5"],
+  groups: [
+  { name: "Group 1", colour: "#3b7cff" },
+  { name: "Group 2", colour: "#2fbf71" },
+  { name: "Group 3", colour: "#e5484d" },
+  { name: "Group 4", colour: "#f5b400" },
+  { name: "Group 5", colour: "#b26bff" }
+],
 
   // Shown before the first station.
   intro:
