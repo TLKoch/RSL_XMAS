@@ -34,7 +34,9 @@
 
   .groups{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
   .groups button{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-  .groups button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .groups button{display:flex;align-items:center;gap:10px;text-align:left;border-left:6px solid var(--gc)}
+  .groups button .sw{width:14px;height:14px;border-radius:50%;background:var(--gc);flex:none}
+  .groups button.on{border-color:var(--gc);box-shadow:0 0 0 2px var(--gc) inset}
 
   .top{position:sticky;top:0;z-index:5;background:rgba(11,16,32,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .top .in{max-width:620px;margin:0 auto;padding:10px 16px}
@@ -74,6 +76,9 @@ const STORE = "hunt-progress-v2";
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const N = HUNT.stations.length;
+const GROUPS = HUNT.groups.map(g => typeof g === "string" ? {name: g, colour: "#6ee7ff"} : {name: g.name, colour: g.colour || "#6ee7ff"});
+const colourOf = name => (GROUPS.find(g => g.name === name) || {colour: "#6ee7ff"}).colour;
+
 const hm = t => new Date(t).toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"});
 
 /* state: group, phase ("clue" | "question"), answers: [{opt, t}] */
@@ -139,7 +144,7 @@ function viewStart(){
     <div class="small">${esc(HUNT.subtitle)}</div>
     <div class="spectrum"></div>
     <p>Which group are you?</p>
-    <div class="groups">${HUNT.groups.map(g => `<button data-g="${esc(g)}">${esc(g)}</button>`).join("")}</div>
+    <div class="groups">${GROUPS.map(g => `<button data-g="${esc(g.name)}" style="--gc:${esc(g.colour)}"><span class="sw"></span>${esc(g.name)}</button>`).join("")}</div>
     <button id="go" disabled>Start</button>
   </div>`;
   document.querySelectorAll(".groups button").forEach(b => b.onclick = () => {
