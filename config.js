@@ -30,7 +30,7 @@ const HUNT = {
     "Lost in the fog? Send word to the Schnitzeljagd Masters and Masteresses on WhatsApp.",
 
   // Clue to the first station (shown after the intro).
-  firstClue: "TODO: clue to station 1 (suggested: Irchelpark, by the pond).",
+  firstClue: "Let's start from the Lichthof... Are you ready?",
 
   // Shown at the very end, above the list of answers.
   finale:
