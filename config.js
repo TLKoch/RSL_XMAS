@@ -5,8 +5,8 @@
 // =====================================================================
 
 const HUNT = {
-  title: "Ground Station Waid",
-  subtitle: "RS group scavenger hunt · Irchel → Die Waid",
+  title: "RSL XMAS Foxtrail",
+  subtitle: "RSL group Schnitzeljagd · Irchel → Die Waid",
 
   // Number of groups that can be chosen on the start screen.
   groups: [
@@ -19,10 +19,15 @@ const HUNT = {
 
   // Shown before the first station.
   intro:
-    "Eight stations lie between Irchel and the ground station at Die Waid. " +
-    "At each station, answer one multiple-choice question. Every answer carries a number: " +
-    "collect them all. After answering, you get the clue to the next station. " +
-    "You cannot change an answer once it is locked in, so discuss as a team first.",
+    "Long ago, a geographer buried something precious somewhere between Irchel and " +
+    "the Christmas dinner at Die Waid. Nobody knows exactly what. Some say gold. " +
+    "Some say chocolate. One colleague swears it is a perfectly calibrated spectrometer. " +
+    "Eight stations guard the way. At each one, a multiple-choice riddle awaits, and every " +
+    "answer carries a number. Collect them all: your logbook keeps them safe. Once you have " +
+    "answered, the clue to the next station is revealed. But beware: an answer, once locked in, " +
+    "can never be changed, so put your heads together before you choose. Keep your wits sharp " +
+    "and your feet quick, for the treasure at the end belongs to those who are fast and right. " +
+    "Lost in the fog? Send word to the Schnitzeljagd Masters and Masteresses on WhatsApp.",
 
   // Clue to the first station (shown after the intro).
   firstClue: "TODO: clue to station 1 (suggested: Irchelpark, by the pond).",
