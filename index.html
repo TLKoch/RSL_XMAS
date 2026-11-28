@@ -41,9 +41,9 @@
   .top{position:sticky;top:0;z-index:5;background:rgba(11,16,32,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .top .in{max-width:620px;margin:0 auto;padding:10px 16px}
   .top .row{display:flex;justify-content:space-between;align-items:center;font:.85rem var(--mono)}
-  .slots{display:flex;gap:6px;margin-top:8px}
-  .slots span{flex:1;height:34px;border-radius:8px;background:var(--panel);border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;font:700 1.05rem var(--mono);color:var(--muted)}
+  .slots{display:flex;gap:4px;margin-top:8px}
+  .slots span{flex:1;min-width:0;height:34px;border-radius:8px;background:var(--panel);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font:700 .8rem var(--mono);letter-spacing:-.02em;color:var(--muted)}
   .slots span.got{background:var(--panel2);border-color:var(--accent);color:var(--accent)}
   .slots span.now{border-color:var(--accent);border-style:dashed}
 
@@ -186,8 +186,7 @@ function viewFinal(){
       <h2>${esc(S.group)}</h2>
       <p>${esc(HUNT.finale)}</p>
       ${code ? `<p class="small" style="text-align:center;margin-bottom:0">${esc((HUNT.lock && HUNT.lock.label) || "Your code")}</p>
-      <div class="code">${esc(code)}</div>` : `<p class="small" style="text-align:center;margin-bottom:0">Your numbers</p>
-      <div class="code" style="font-size:1.4rem;letter-spacing:0;white-space:nowrap">${nums.map(esc).join("&nbsp;&nbsp;")}</div>`}
+      <div class="code">${esc(code)}</div>` : ""}
       ${HUNT.revealCorrect ? `<p style="text-align:center">${score} of ${N} correct</p>` : ""}
       <table class="res"><tr><th>#</th><th>Question, all answers and their numbers</th><th style="text-align:right">No.</th></tr>${rows}</table>
       <p class="small">Started ${hm(S.start)} · finished ${hm(S.answers[N-1].t)}</p>
