@@ -88,7 +88,7 @@ const HUNT = {
     },
     {
       name: "Station 3 · Slippery Footbridge",
-      question: "In the night, a collection of shifting lights leads your way to where many arrive and many go. By adding the number of lights to the two numbers leaving us on December 13th to make space for an old friend, you obtain which element?",
+      question: "In the night, a collection of shifting lights, a research project by colleagues from our own department, leads your way to the place where many arrive and many go. On 13 December, two of Zurich's blue-and-white rail companions will leave us, and an old friend will return right here. Add the number of lights you counted to the line numbers of the two that leave (not the returning friend's!). The sum reveals an atomic number. Which element is it?",
       options: [
         { text: "Livermorium", number: 1580 },
         { text: "Moscovium", number: 1659 },
@@ -148,7 +148,7 @@ const HUNT = {
     },
     {
       name: "Station 8 · Fallow deers",
-      question: "Oh damn! You encountered fallow deer (Dama dama). These locals have lived here for a long time. When was the Tierpark founded? The binary pattern might help you out.",
+      question: "Oh damn! You encountered fallow deer (Dama dama). These locals have lived here for a long time. When was the Tierpark founded? Somewhere nearby, black and white pixels are whispering the answer. Read them like a true remote sensing expert.",
       options: [
         { text: "1976", number: 816 },
         { text: "1975", number: 494 },
